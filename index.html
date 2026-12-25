@@ -267,55 +267,566 @@
 <dialog id="helpDialog">
   <header class="help-header">
     <h2>Mode d'emploi — MakeUrPixelArt</h2>
-    <button id="btnCloseHelp" type="button" aria-label="Fermer">✕</button>
+    <button id="btnCloseHelp" type="button"
+            aria-label="Fermer">✕</button>
   </header>
 
   <div class="help-layout">
-    <nav class="help-nav" aria-label="Sommaire du mode d'emploi">
-      <a href="#help-intro">Introduction</a>
-      <a href="#help-conversion">1. Conversion</a>
-      <a href="#help-pipettes">Pipettes et cadrage</a>
-      <a href="#help-retouch">2. Retouches</a>
-      <a href="#help-tools">Outils</a>
-      <a href="#help-effects">Réglages et effets</a>
-      <a href="#help-shortcuts">Raccourcis</a>
+
+    <nav class="help-nav" aria-label="Sommaire">
+      <button class="help-link active" data-help-target="intro">
+        Introduction
+      </button>
+
+      <p class="help-category">1. Conversion</p>
+      <button class="help-link" data-help-target="conv-1">1.1 Importer une image</button>
+      <button class="help-link" data-help-target="conv-2">1.2 Résolution</button>
+      <button class="help-link" data-help-target="conv-3">1.3 Recadrer l'original</button>
+      <button class="help-link" data-help-target="conv-4">1.4 Naviguer dans l'image</button>
+      <button class="help-link" data-help-target="conv-5">1.5 Rendu et transparence</button>
+      <button class="help-link" data-help-target="conv-6">1.6 Traits fins</button>
+      <button class="help-link" data-help-target="conv-7">1.7 Pipettes guides</button>
+      <button class="help-link" data-help-target="conv-8">1.8 Influence des pipettes</button>
+      <button class="help-link" data-help-target="conv-9">1.9 Retouche et export</button>
+
+      <p class="help-category">2. Retouche</p>
+      <button class="help-link" data-help-target="edit-1">2.1 Espace de retouche</button>
+      <button class="help-link" data-help-target="edit-2">2.2 Choisir une couleur</button>
+      <button class="help-link" data-help-target="edit-3">2.3 Outils de dessin</button>
+      <button class="help-link" data-help-target="edit-4">2.4 Sélection par couleur</button>
+      <button class="help-link" data-help-target="edit-5">2.5 Tracer un contour</button>
+      <button class="help-link" data-help-target="edit-6">2.6 Pipette</button>
+      <button class="help-link" data-help-target="edit-7">2.7 Recadrer le pixel art</button>
+      <button class="help-link" data-help-target="edit-8">2.8 Annuler et rétablir</button>
+      <button class="help-link" data-help-target="edit-9">2.9 Exporter</button>
+
+      <p class="help-category">Pour aller plus loin</p>
+      <button class="help-link" data-help-target="shortcuts">
+        Raccourcis clavier
+      </button>
     </nav>
 
     <article class="help-content">
-      <section id="help-intro">
+
+      <section class="help-section active" id="intro">
         <h3>Bienvenue sur MakeUrPixelArt</h3>
-        <p>Ce mode d'emploi vous accompagne dans la conversion d'une image en pixel art et dans sa retouche.</p>
+        <p>
+          MakeUrPixelArt transforme une image classique en une version
+          pixelisée dont la résolution et les couleurs peuvent être
+          guidées à l'aide de pipettes.
+        </p>
+        <p>
+          Le résultat peut ensuite être retouché pixel par pixel,
+          puis exporté au format PNG.
+        </p>
+        <p>
+          Le logiciel comprend deux espaces de travail :
+          <strong>Conversion</strong> et <strong>Retouche</strong>.
+        </p>
+        <p>
+          Utilisez le sommaire à gauche pour consulter la fonctionnalité
+          qui vous intéresse.
+        </p>
       </section>
 
-      <section id="help-conversion">
-        <h3>1. Conversion de l'image</h3>
-        <p>Contenu à compléter à partir du README.</p>
+      <!-- 1. CONVERSION -->
+
+      <section class="help-section" id="conv-1">
+        <h3>1.1. Importer une image</h3>
+        <p>Trois méthodes permettent de charger une image :</p>
+        <ul>
+          <li>Cliquer sur « Choisir une image... » ou sur la zone de dépôt.</li>
+          <li>Faire glisser un fichier image depuis l'explorateur de fichiers vers la page.</li>
+          <li>Copier une image, puis la coller avec <kbd>Ctrl</kbd> + <kbd>V</kbd>.</li>
+        </ul>
+        <p>
+          Les formats pris en charge dépendent du navigateur et comprennent
+          notamment PNG, JPG, WebP, GIF et SVG.
+          La transparence des images qui en possèdent une est conservée.
+        </p>
+        <p>
+          Une fois l'image chargée, la conversion est automatiquement lancée.
+          Le résultat se met à jour lorsque les réglages sont modifiés.
+        </p>
       </section>
 
-      <section id="help-pipettes">
-        <h3>Pipettes et cadrage</h3>
-        <p>Contenu à compléter à partir du README.</p>
+      <section class="help-section" id="conv-2">
+        <h3>1.2. Définir la résolution du pixel art</h3>
+        <p>
+          Le réglage « Largeur de sortie » détermine le nombre de pixels
+          en largeur du résultat final.
+        </p>
+        <ul>
+          <li>La valeur peut être saisie ou ajustée avec le curseur.</li>
+          <li>Les boutons de valeurs prédéfinies permettent de choisir rapidement une largeur.</li>
+          <li>La hauteur est calculée automatiquement pour conserver les proportions de l'image.</li>
+        </ul>
+        <p>
+          La largeur peut être réglée de <strong>8 à 256 pixels</strong>.
+          Une largeur faible donne un rendu plus simplifié ;
+          une largeur élevée conserve davantage de détails.
+        </p>
+        <p><em>Aucun raccourci clavier dédié.</em></p>
       </section>
 
-      <section id="help-retouch">
-        <h3>2. Retouches</h3>
-        <p>Contenu à compléter à partir du README.</p>
+      <section class="help-section" id="conv-3">
+        <h3>1.3. Recadrer l'image originale</h3>
+        <p>
+          Le recadrage permet de ne conserver que la partie utile de l'image
+          avant la pixellisation. Il est notamment pratique pour isoler
+          un personnage ou un objet sans consacrer une partie de la résolution au fond.
+        </p>
+        <ol>
+          <li>Choisir le mode « Recadrer » au-dessus de l'image originale.</li>
+          <li>Cliquer sur l'image et faire glisser le curseur pour dessiner un rectangle.</li>
+          <li>Ajuster la sélection en déplaçant son intérieur, un bord ou un coin.</li>
+          <li>Cliquer sur « Recadrer » ou appuyer sur <kbd>Entrée</kbd>.</li>
+        </ol>
+        <p>Autres commandes :</p>
+        <ul>
+          <li>« Désélectionner » retire le rectangle sans modifier l'image.</li>
+          <li><kbd>Échap</kbd> désélectionne également le rectangle.</li>
+          <li>« Revenir à l'image complète » restaure l'image originale entière.</li>
+        </ul>
+        <p>
+          Le recadrage est effectué à partir de l'image d'origine :
+          il ne se limite pas à découper une version déjà réduite.
+        </p>
       </section>
 
-      <section id="help-tools">
-        <h3>Les outils</h3>
-        <p>Contenu à compléter à partir du README.</p>
+      <section class="help-section" id="conv-4">
+        <h3>1.4. Naviguer dans l'image originale</h3>
+        <p>Les commandes de zoom permettent d'observer précisément une zone de l'image.</p>
+        <ul>
+          <li><kbd>+</kbd> et <kbd>−</kbd> : augmenter ou diminuer le zoom.</li>
+          <li>« Ajuster » : revenir à l'affichage de l'image entière.</li>
+          <li><kbd>Ctrl</kbd> + molette : zoomer ou dézoomer autour du pointeur.</li>
+          <li><kbd>Espace</kbd> + glisser : déplacer la vue lorsque l'image est zoomée.</li>
+          <li>Clic molette + glisser : déplacer la vue sans maintenir Espace.</li>
+        </ul>
+        <p>
+          Le déplacement de la vue ne déplace pas l'image elle-même :
+          il permet simplement de naviguer dans les zones qui ne sont
+          plus visibles à l'écran.
+        </p>
       </section>
 
-      <section id="help-effects">
-        <h3>Réglages et effets</h3>
-        <p>Contenu à compléter à partir du README.</p>
+      <section class="help-section" id="conv-5">
+        <h3>1.5. Comprendre le rendu et la transparence</h3>
+        <h4>Couleur de base d'un pixel</h4>
+        <ul>
+          <li>
+            <strong>Moyenne du bloc (doux)</strong> : utilise la moyenne
+            des couleurs de la zone. Le résultat est généralement plus doux
+            et mélange les nuances présentes dans le bloc.
+          </li>
+          <li>
+            <strong>Couleur dominante (net)</strong> : retient la couleur
+            la plus représentée dans le bloc. Le résultat est généralement
+            plus franc et moins mélangé.
+          </li>
+        </ul>
+        <h4>Seuil de transparence</h4>
+        <p>
+          Le seuil détermine quelle proportion minimale de pixels opaques
+          doit être présente dans un bloc pour que le pixel correspondant
+          soit conservé.
+        </p>
+        <ul>
+          <li>Une valeur basse conserve davantage de blocs partiellement transparents.</li>
+          <li>Une valeur élevée élimine plus facilement les blocs contenant beaucoup de transparence.</li>
+        </ul>
+        <p>Les pixels transparents de l'image source sont ignorés dans le calcul des couleurs.</p>
       </section>
 
-      <section id="help-shortcuts">
+      <section class="help-section" id="conv-6">
+        <h3>1.6. Détecter et préserver les traits fins</h3>
+        <p>
+          Cette fonction conserve les contours sombres et étroits,
+          comme des traits de feutre ou d'encre, qui risqueraient autrement
+          de se mélanger aux couleurs voisines pendant la pixellisation.
+        </p>
+        <p>
+          Le raccourci <kbd>T</kbd> active ou désactive cette fonction.
+        </p>
+        <ul>
+          <li>
+            <strong>Sensibilité</strong> : détermine à quel point un trait
+            doit être sombre par rapport à son environnement pour être détecté.
+            Une sensibilité élevée détecte davantage de traits, mais peut aussi
+            retenir des détails qui ne sont pas des contours.
+          </li>
+          <li>
+            <strong>Épaisseur max. des traits</strong> : règle l'épaisseur
+            maximale recherchée.
+          </li>
+          <li>
+            <strong>Présence minimale par pixel</strong> : détermine quelle
+            proportion d'un bloc doit être occupée par un trait pour que le
+            pixel final soit considéré comme un pixel de contour.
+          </li>
+          <li><strong>Couleur des traits</strong> : choisit la couleur utilisée pour redessiner les traits.</li>
+          <li><strong>Affiner les traits à 1 pixel</strong> : amincit les traits détectés lorsque cela est possible.</li>
+          <li><strong>Voir les traits détectés sur l'original</strong> : affiche une surimpression rose sur l'image originale.</li>
+        </ul>
+        <p>
+          <strong>Conseil :</strong> activez l'affichage des traits détectés,
+          puis ajustez progressivement la sensibilité et l'épaisseur jusqu'à
+          ce que la surimpression corresponde principalement aux contours
+          que vous souhaitez préserver.
+        </p>
+      </section>
+
+      <section class="help-section" id="conv-7">
+        <h3>1.7. Utiliser les pipettes guides</h3>
+        <p>
+          Les pipettes indiquent au convertisseur les couleurs importantes
+          à préserver dans le pixel art.
+        </p>
+        <h4>Ajouter une pipette</h4>
+        <ol>
+          <li>Vérifier que le mode « Pipettes » est sélectionné au-dessus de l'image originale.</li>
+          <li>Cliquer sur une zone dont la couleur doit être prise en compte.</li>
+          <li>Une pipette numérotée apparaît à l'emplacement choisi.</li>
+        </ol>
+        <p>Il est possible de placer jusqu'à <strong>32 pipettes</strong>.</p>
+        <p>
+          La couleur prélevée apparaît dans la liste des pipettes et peut
+          être modifiée manuellement avec le sélecteur coloré correspondant.
+        </p>
+        <h4>Déplacer ou supprimer une pipette</h4>
+        <ul>
+          <li><strong>Déplacer :</strong> faire glisser la pipette vers une nouvelle zone. Sa couleur est alors prélevée à nouveau.</li>
+          <li><strong>Supprimer :</strong> double-cliquer sur la pipette.</li>
+          <li><strong>Tout effacer :</strong> supprimer toutes les pipettes avec le bouton correspondant.</li>
+        </ul>
+        <p>
+          Une pipette située en dehors du cadrage appliqué peut ne plus être
+          visible, mais elle reste conservée et continue d'être utilisée.
+        </p>
+        <h4>Pipette magnétique</h4>
+        <p>
+          Activée par défaut, elle privilégie un trait nettement plus sombre
+          dans la zone échantillonnée autour du clic, plutôt que la moyenne
+          des couleurs environnantes. Elle est particulièrement utile pour
+          prélever la couleur d'un contour fin.
+        </p>
+        <p>Aucun raccourci dédié à la pose, au déplacement ou à la suppression des pipettes.</p>
+      </section>
+
+      <section class="help-section" id="conv-8">
+        <h3>1.8. Régler l'influence des pipettes</h3>
+        <h4>Priorité des guides</h4>
+        <p>
+          Ce paramètre définit la proportion minimale d'un bloc qui doit
+          correspondre à une pipette pour que celle-ci puisse imposer sa couleur.
+        </p>
+        <ul>
+          <li><strong>Priorité élevée :</strong> une présence plus faible de la couleur peut suffire.</li>
+          <li><strong>Priorité faible :</strong> la couleur doit être davantage représentée dans le bloc.</li>
+        </ul>
+        <h4>Tolérance de couleur</h4>
+        <p>
+          Elle définit à quel point une couleur doit être proche de celle
+          d'une pipette pour être considérée comme correspondante.
+        </p>
+        <ul>
+          <li>Une tolérance faible reconnaît surtout les couleurs très proches.</li>
+          <li>Une tolérance élevée accepte une gamme de couleurs plus large.</li>
+        </ul>
+        <h4>Utiliser la couleur exacte de la pipette</h4>
+        <p>
+          Activée, cette option donne au pixel influencé exactement la couleur
+          enregistrée dans la pipette. Désactivée, le résultat utilise plutôt
+          la moyenne des pixels associés à cette pipette dans le bloc.
+        </p>
+        <h4>Limiter la palette aux pipettes</h4>
+        <p>
+          Cette option force les couleurs finales à correspondre à l'une
+          des couleurs des pipettes.
+        </p>
+        <h4>Favoriser le contraste</h4>
+        <p>
+          Désactivée, la couleur de pipette la plus représentée dans le bloc
+          est privilégiée. Activée, un détail peu présent mais très différent
+          de la couleur de base, comme un petit reflet ou un trait contrasté,
+          peut prendre la priorité.
+        </p>
+        <p><kbd>C</kbd> active ou désactive « Favoriser le contraste ».</p>
+      </section>
+
+      <section class="help-section" id="conv-9">
+        <h3>1.9. Passer à la retouche et exporter</h3>
+        <p>
+          Lorsque le résultat de la conversion convient, cliquer sur
+          « Retoucher → » pour ouvrir le deuxième espace de travail.
+        </p>
+        <p>
+          Le bouton « Télécharger PNG » exporte le résultat au format PNG.
+          Le facteur d'échelle choisi dans la zone Export multiplie la largeur
+          et la hauteur du pixel art sans lisser les pixels.
+        </p>
+        <p>
+          Chaque pixel est agrandi en conservant ses bords nets.
+          Les facteurs proposés sont accessibles dans le sélecteur situé
+          en haut de la page.
+        </p>
+      </section>
+
+      <!-- 2. RETOUCHE -->
+
+      <section class="help-section" id="edit-1">
+        <h3>2.1. Prendre en main l'espace de retouche</h3>
+        <p>
+          La zone centrale affiche le pixel art à modifier.
+          Les commandes de zoom permettent d'agrandir l'image
+          pour travailler avec précision.
+        </p>
+        <ul>
+          <li>Les boutons <kbd>+</kbd> et <kbd>−</kbd> augmentent ou diminuent le zoom.</li>
+          <li><kbd>Ctrl</kbd> + molette (ou <kbd>Cmd</kbd> + molette sur Mac) permet de zoomer ou dézoomer.</li>
+          <li>« Afficher la grille » fait apparaître les limites des pixels lorsque le zoom atteint au moins 6×.</li>
+        </ul>
+        <p>
+          Les informations affichées près de l'image indiquent ses dimensions
+          et le nombre de couleurs utilisées.
+        </p>
+        <p>
+          Il est possible de choisir un outil dans le panneau « Outils »
+          ou d'utiliser son raccourci clavier.
+        </p>
+      </section>
+
+      <section class="help-section" id="edit-2">
+        <h3>2.2. Choisir une couleur</h3>
+        <p>
+          La « Couleur active » est utilisée par le crayon,
+          le remplissage et le tracé de contour.
+        </p>
+        <p>Elle peut être choisie de deux façons :</p>
+        <ul>
+          <li>Utiliser le sélecteur de couleur pour choisir librement une couleur.</li>
+          <li>Cliquer sur une nuance de la « Palette de l'image » pour reprendre une couleur déjà présente.</li>
+        </ul>
+        <p>
+          La palette présente les couleurs les plus représentées dans l'image,
+          jusqu'à 48 nuances. La couleur active est mise en évidence.
+        </p>
+        <p>
+          Aucun raccourci dédié au choix de couleur. En revanche,
+          maintenir <kbd>Alt</kbd> et cliquer sur un pixel permet de prélever
+          directement sa couleur.
+        </p>
+      </section>
+
+      <section class="help-section" id="edit-3">
+        <h3>2.3. Utiliser les outils de dessin</h3>
+        <h4>Crayon — P</h4>
+        <p>
+          Le crayon dessine avec la couleur active. Cliquer sur un pixel
+          pour le colorer ou faire glisser le curseur pour tracer une ligne continue.
+        </p>
+        <h4>Gomme — E</h4>
+        <p>
+          La gomme rend transparents les pixels sur lesquels elle passe.
+          Elle fonctionne comme le crayon : cliquer ou faire glisser pour effacer.
+        </p>
+        <h4>Taille du pinceau</h4>
+        <p>
+          Ce réglage concerne le crayon et la gomme. La taille peut être
+          réglée de 1 à 8 pixels. Une taille de 1 permet de travailler
+          pixel par pixel ; une valeur supérieure dessine ou efface une
+          zone carrée plus large.
+        </p>
+        <p>
+          <kbd>P</kbd> sélectionne le crayon.
+          <kbd>E</kbd> sélectionne la gomme.
+        </p>
+      </section>
+
+      <section class="help-section" id="edit-4">
+        <h3>2.4. Utiliser les outils de sélection par couleur</h3>
+        <p>
+          Ces outils identifient les pixels de même couleur ou de couleur
+          proche à partir du pixel cliqué.
+        </p>
+        <h4>Remplir — F</h4>
+        <p>Remplace la couleur de la zone reconnue par la couleur active.</p>
+        <h4>Effacer zone — W</h4>
+        <p>Supprime les pixels de la zone reconnue en les rendant transparents.</p>
+        <h4>Tolérance</h4>
+        <p>
+          Détermine la différence de couleur maximale acceptée pour considérer
+          deux pixels comme appartenant à la même zone.
+          Une tolérance faible cible les couleurs très proches ;
+          une tolérance élevée inclut des couleurs plus différentes.
+        </p>
+        <h4>Zone contiguë seulement</h4>
+        <p>
+          Activée, seuls les pixels correspondants reliés au pixel cliqué
+          sont pris en compte. Désactivée, tous les pixels correspondants
+          de l'image sont concernés, même s'ils sont séparés.
+        </p>
+        <p>
+          <kbd>F</kbd> sélectionne Remplir.
+          <kbd>W</kbd> sélectionne Effacer zone.
+        </p>
+      </section>
+
+      <section class="help-section" id="edit-5">
+        <h3>2.5. Tracer un contour — O</h3>
+        <p>
+          L'outil « Contour » dessine le bord d'une zone de couleur reconnue
+          à partir du pixel cliqué. La couleur utilisée est la couleur active.
+        </p>
+        <h4>Position du contour</h4>
+        <ul>
+          <li><strong>Intérieur :</strong> trace le contour sur les pixels situés à l'intérieur de la zone.</li>
+          <li><strong>Extérieur :</strong> trace le contour autour de la zone, à l'extérieur de celle-ci.</li>
+        </ul>
+        <h4>Compléter les angles droits (extérieur)</h4>
+        <p>
+          Cette option complète les coins des angles droits afin d'obtenir
+          un contour plus régulier. Les pixels de coin superflus ne sont
+          pas ajoutés sur les contours obliques.
+        </p>
+        <h4>Tolérance et zone contiguë</h4>
+        <p>
+          Le contour utilise les mêmes réglages « Tolérance » et
+          « Zone contiguë seulement » que les outils Remplir et Effacer zone.
+        </p>
+        <p><kbd>O</kbd> sélectionne l'outil Contour.</p>
+      </section>
+
+      <section class="help-section" id="edit-6">
+        <h3>2.6. Prélever une couleur avec la pipette — I</h3>
+        <p>
+          L'outil Pipette permet de récupérer la couleur d'un pixel opaque
+          de l'image.
+        </p>
+        <ol>
+          <li>Sélectionner la pipette dans le panneau Outils.</li>
+          <li>Cliquer sur le pixel dont la couleur doit être récupérée.</li>
+          <li>La couleur prélevée devient la couleur active.</li>
+        </ol>
+        <p>
+          Il est également possible d'utiliser la pipette temporairement
+          sans changer d'outil : maintenir <kbd>Alt</kbd> et cliquer
+          avec le bouton gauche de la souris.
+        </p>
+        <p>Un pixel transparent ne peut pas être prélevé.</p>
+        <p>
+          <kbd>I</kbd> sélectionne l'outil Pipette.
+          <kbd>Alt</kbd> + clic gauche prélève temporairement une couleur,
+          quel que soit l'outil actif.
+        </p>
+      </section>
+
+      <section class="help-section" id="edit-7">
+        <h3>2.7. Recadrer le pixel art — C</h3>
+        <p>L'outil Recadrer permet de conserver uniquement une partie du pixel art.</p>
+        <ol>
+          <li>Sélectionner l'outil Recadrer.</li>
+          <li>Cliquer sur l'image et faire glisser le curseur pour dessiner un rectangle.</li>
+          <li>Ajuster la sélection en glissant son intérieur, un bord ou un coin.</li>
+          <li>Cliquer sur « Recadrer » ou appuyer sur <kbd>Entrée</kbd>.</li>
+        </ol>
+        <p>Autres commandes :</p>
+        <ul>
+          <li>« Désélectionner » annule la sélection sans modifier l'image.</li>
+          <li><kbd>Échap</kbd> retire également la sélection.</li>
+          <li>« Rogner les bords transparents » supprime les marges transparentes autour du contenu visible. Les pixels transparents intérieurs sont conservés.</li>
+        </ul>
+        <p>
+          Le recadrage modifie les dimensions du pixel art et peut être
+          annulé avec la commande Annuler.
+        </p>
+        <p>
+          <kbd>C</kbd> sélectionne l'outil Recadrer.
+          <kbd>Entrée</kbd> applique le recadrage.
+          <kbd>Échap</kbd> désélectionne le rectangle.
+        </p>
+      </section>
+
+      <section class="help-section" id="edit-8">
+        <h3>2.8. Annuler et rétablir les modifications</h3>
+        <p>
+          « Annuler » revient à l'état précédent.
+          « Rétablir » restaure une opération qui vient d'être annulée.
+        </p>
+        <p>L'historique conserve jusqu'à <strong>60 états précédents</strong>.</p>
+        <ul>
+          <li><kbd>Ctrl</kbd> + <kbd>Z</kbd> : annuler.</li>
+          <li><kbd>Ctrl</kbd> + <kbd>Y</kbd> : rétablir.</li>
+          <li><kbd>Ctrl</kbd> + <kbd>Maj</kbd> + <kbd>Z</kbd> : rétablir également.</li>
+        </ul>
+      </section>
+
+      <section class="help-section" id="edit-9">
+        <h3>2.9. Exporter le résultat</h3>
+        <p>
+          Le bouton « Télécharger PNG », accessible en haut de la page,
+          exporte le pixel art au format PNG.
+        </p>
+        <p>Le facteur d'échelle permet d'agrandir l'image exportée :</p>
+        <ul>
+          <li><strong>×1 :</strong> dimensions d'origine du pixel art.</li>
+          <li><strong>×2, ×4, ×8, ×16 ou ×32 :</strong> chaque pixel est agrandi d'autant.</li>
+        </ul>
+        <p>
+          L'agrandissement est réalisé sans lissage : les pixels restent
+          carrés et leurs contours demeurent nets.
+        </p>
+        <p>
+          Le fichier téléchargé porte un nom indiquant les dimensions
+          du pixel art et, si nécessaire, le facteur d'agrandissement.
+        </p>
+      </section>
+
+      <!-- RACCOURCIS -->
+
+      <section class="help-section" id="shortcuts">
         <h3>Raccourcis clavier</h3>
-        <p>Contenu à compléter à partir du README.</p>
+        <p>Voici les raccourcis disponibles dans MakeUrPixelArt.</p>
+
+        <h4>Généraux</h4>
+        <ul>
+          <li><kbd>F1</kbd> : ouvrir le menu d'aide.</li>
+          <li><kbd>Ctrl</kbd> + <kbd>V</kbd> : coller une image.</li>
+          <li><kbd>Ctrl</kbd> + molette : zoomer ou dézoomer.</li>
+          <li><kbd>Entrée</kbd> : appliquer un recadrage sélectionné.</li>
+          <li><kbd>Échap</kbd> : désélectionner le rectangle.</li>
+        </ul>
+
+        <h4>Conversion</h4>
+        <ul>
+          <li><kbd>Espace</kbd> + glisser : déplacer la vue.</li>
+          <li>Clic molette + glisser : déplacer la vue.</li>
+          <li><kbd>T</kbd> : activer ou désactiver la détection des traits fins.</li>
+          <li><kbd>C</kbd> : activer ou désactiver Favoriser le contraste.</li>
+        </ul>
+
+        <h4>Retouche</h4>
+        <ul>
+          <li><kbd>P</kbd> : Crayon.</li>
+          <li><kbd>E</kbd> : Gomme.</li>
+          <li><kbd>F</kbd> : Remplir.</li>
+          <li><kbd>W</kbd> : Effacer zone.</li>
+          <li><kbd>O</kbd> : Contour.</li>
+          <li><kbd>I</kbd> : Pipette.</li>
+          <li><kbd>C</kbd> : Recadrer.</li>
+          <li><kbd>Alt</kbd> + clic gauche : prélever temporairement une couleur.</li>
+          <li><kbd>Ctrl</kbd> + <kbd>Z</kbd> : Annuler.</li>
+          <li><kbd>Ctrl</kbd> + <kbd>Y</kbd> ou <kbd>Ctrl</kbd> + <kbd>Maj</kbd> + <kbd>Z</kbd> : Rétablir.</li>
+        </ul>
+
+        <p>
+          Sur macOS, les combinaisons utilisant Ctrl peuvent généralement
+          être effectuées avec la touche Cmd lorsque le navigateur la
+          transmet comme touche de modification.
+        </p>
       </section>
+
     </article>
   </div>
 </dialog>

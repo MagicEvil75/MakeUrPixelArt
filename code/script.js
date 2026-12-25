@@ -1095,20 +1095,65 @@ window.addEventListener('resize', layoutViews);
 
 const helpDialog = $('helpDialog');
 
-// Ouvrir la fenêtre d'aide.
-$('btnHelp').addEventListener('click', () => {
-  helpDialog.showModal();
+// Afficher une section et masquer toutes les autres.
+function showHelpSection(sectionId) {
+  const sections = helpDialog.querySelectorAll('.help-section');
+  const links = helpDialog.querySelectorAll('.help-link');
+
+  sections.forEach((section) => {
+    section.classList.toggle('active', section.id === sectionId);
+  });
+
+  links.forEach((link) => {
+    const isActive = link.dataset.helpTarget === sectionId;
+
+    link.classList.toggle('active', isActive);
+    link.setAttribute('aria-current', isActive ? 'page' : 'false');
+  });
+
+  // Revenir en haut de la section sélectionnée.
+  const content = helpDialog.querySelector('.help-content');
+  content.scrollTop = 0;
+}
+
+// Afficher l'introduction par défaut.
+showHelpSection('intro');
+
+// Navigation dans le sommaire.
+helpDialog.querySelector('.help-nav').addEventListener('click', (e) => {
+  const button = e.target.closest('.help-link');
+
+  if (!button) return;
+
+  showHelpSection(button.dataset.helpTarget);
 });
+
+// Ouvrir la fenêtre d'aide.
+function openHelp() {
+  if (!helpDialog.open) {
+    helpDialog.showModal();
+  }
+}
+
+$('btnHelp').addEventListener('click', openHelp);
 
 // Fermer la fenêtre d'aide.
 $('btnCloseHelp').addEventListener('click', () => {
   helpDialog.close();
 });
 
-// Fermer en cliquant sur l'arrière-plan de la fenêtre.
+// Fermer en cliquant sur l'arrière-plan.
 helpDialog.addEventListener('click', (e) => {
   if (e.target === helpDialog) {
     helpDialog.close();
+  }
+});
+
+// Raccourci global F1.
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'F1' && !helpDialog.open) {
+    e.preventDefault();
+    openHelp();
   }
 });
 
