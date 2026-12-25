@@ -1094,42 +1094,67 @@ window.addEventListener('resize', layoutViews);
 /* ------------------------------ aide ------------------------------ */
 
 const helpDialog = $('helpDialog');
+const helpContent = helpDialog.querySelector('.help-content');
 
-// Afficher une section et masquer toutes les autres.
-function showHelpSection(sectionId) {
-  const sections = helpDialog.querySelectorAll('.help-section');
-  const links = helpDialog.querySelectorAll('.help-link');
+// Afficher une page ou un chapitre précis.
+function showHelpTarget(targetId) {
+  const target = $(targetId);
 
-  sections.forEach((section) => {
-    section.classList.toggle('active', section.id === sectionId);
+  if (!target) return;
+
+  // Trouver la page qui contient le chapitre.
+  const page = target.classList.contains('help-page')
+    ? target
+    : target.closest('.help-page');
+
+  if (!page) return;
+
+  // Masquer toutes les pages sauf celle qui nous intéresse.
+  helpDialog.querySelectorAll('.help-page').forEach((item) => {
+    item.classList.toggle('active', item === page);
   });
 
-  links.forEach((link) => {
-    const isActive = link.dataset.helpTarget === sectionId;
+  // Mettre à jour la sélection dans le sommaire.
+  helpDialog.querySelectorAll('.help-link').forEach((link) => {
+    const active = link.dataset.helpTarget === targetId;
 
-    link.classList.toggle('active', isActive);
-    link.setAttribute('aria-current', isActive ? 'page' : 'false');
+    link.classList.toggle('active', active);
+    link.setAttribute('aria-current', active ? 'page' : 'false');
   });
 
-  // Revenir en haut de la section sélectionnée.
-  const content = helpDialog.querySelector('.help-content');
-  content.scrollTop = 0;
+  // Revenir en haut de la page avant de faire défiler.
+  helpContent.scrollTop = 0;
+
+  // Si un chapitre précis a été demandé, descendre jusqu'à lui.
+  if (target !== page) {
+    requestAnimationFrame(() => {
+      const contentTop = helpContent.getBoundingClientRect().top;
+      const targetTop = target.getBoundingClientRect().top;
+
+      helpContent.scrollTo({
+        top: targetTop - contentTop + helpContent.scrollTop,
+        behavior: 'smooth'
+      });
+    });
+  }
 }
 
-// Afficher l'introduction par défaut.
-showHelpSection('intro');
-
-// Navigation dans le sommaire.
+// Navigation du sommaire.
 helpDialog.querySelector('.help-nav').addEventListener('click', (e) => {
   const button = e.target.closest('.help-link');
 
   if (!button) return;
 
-  showHelpSection(button.dataset.helpTarget);
+  showHelpTarget(button.dataset.helpTarget);
 });
 
 // Ouvrir la fenêtre d'aide.
 function openHelp() {
+  setSpace(false);
+
+  // L'introduction est toujours affichée par défaut.
+  showHelpTarget('intro');
+
   if (!helpDialog.open) {
     helpDialog.showModal();
   }
@@ -1137,23 +1162,26 @@ function openHelp() {
 
 $('btnHelp').addEventListener('click', openHelp);
 
-// Fermer la fenêtre d'aide.
+// Fermer la fenêtre.
 $('btnCloseHelp').addEventListener('click', () => {
   helpDialog.close();
 });
 
-// Fermer en cliquant sur l'arrière-plan.
+// Fermer en cliquant à l'extérieur de la fenêtre.
 helpDialog.addEventListener('click', (e) => {
   if (e.target === helpDialog) {
     helpDialog.close();
   }
 });
 
-// Raccourci global F1.
+// Raccourci F1.
 window.addEventListener('keydown', (e) => {
-  if (e.key === 'F1' && !helpDialog.open) {
+  if (e.key === 'F1') {
     e.preventDefault();
-    openHelp();
+
+    if (!helpDialog.open) {
+      openHelp();
+    }
   }
 });
 
