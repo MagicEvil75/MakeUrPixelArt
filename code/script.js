@@ -1160,6 +1160,7 @@ function updateHelpChapterOnScroll() {
 
   const chapters = activePage.querySelectorAll('.help-chapter');
 
+  // Les pages sans sous-chapitres.
   if (chapters.length === 0) {
     currentHelpTarget = activePage.id;
     updateHelpNavigation(activePage.id);
@@ -1168,21 +1169,19 @@ function updateHelpChapterOnScroll() {
 
   const lastChapter = chapters[chapters.length - 1];
 
-  // Détection robuste de la fin du défilement.
-  const maxScroll = helpContent.scrollHeight - helpContent.clientHeight;
-  const isAtBottom = helpContent.scrollTop >= maxScroll - 80;
+  // Vérifier si la fin du dernier chapitre est visible.
+  const contentRect = helpContent.getBoundingClientRect();
+  const lastChapterRect = lastChapter.getBoundingClientRect();
 
-  // Si l'utilisateur approche de la fin, sélectionner le dernier chapitre.
-  if (isAtBottom) {
+  if (lastChapterRect.bottom <= contentRect.bottom - 1) {
     currentHelpTarget = lastChapter.id;
     updateHelpNavigation(lastChapter.id);
     return;
   }
 
-  // Sinon, sélectionner le chapitre traversant le milieu de la lecture.
+  // Sinon, déterminer le chapitre situé au milieu de la zone de lecture.
   const referencePosition =
-    helpContent.getBoundingClientRect().top +
-    helpContent.clientHeight / 2;
+    contentRect.top + helpContent.clientHeight / 2;
 
   let currentChapter = chapters[0];
 
