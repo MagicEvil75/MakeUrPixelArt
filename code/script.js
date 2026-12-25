@@ -1158,24 +1158,40 @@ function updateHelpChapterOnScroll() {
 
   if (!activePage) return;
 
-  // Les pages Introduction et Raccourcis n'ont pas de sous-chapitres.
   const chapters = activePage.querySelectorAll('.help-chapter');
 
+  // Les pages sans sous-chapitres.
   if (chapters.length === 0) {
-    updateHelpNavigation(activePage.id);
     currentHelpTarget = activePage.id;
+    updateHelpNavigation(activePage.id);
     return;
   }
 
-  const contentTop = helpContent.getBoundingClientRect().top;
-  const threshold = 100;
+  // Vérifier si l'utilisateur est arrivé tout en bas.
+  const isAtBottom =
+    helpContent.scrollTop + helpContent.clientHeight >=
+    helpContent.scrollHeight - 5;
+
+  // Au bas de la page, sélectionner systématiquement le dernier chapitre.
+  if (isAtBottom) {
+    const lastChapter = chapters[chapters.length - 1];
+
+    currentHelpTarget = lastChapter.id;
+    updateHelpNavigation(lastChapter.id);
+    return;
+  }
+
+  // Repérer le chapitre qui traverse le milieu de la zone de lecture.
+  const referencePosition =
+    helpContent.getBoundingClientRect().top +
+    helpContent.clientHeight / 2;
 
   let currentChapter = chapters[0];
 
   chapters.forEach((chapter) => {
     const chapterTop = chapter.getBoundingClientRect().top;
 
-    if (chapterTop <= contentTop + threshold) {
+    if (chapterTop <= referencePosition) {
       currentChapter = chapter;
     }
   });
