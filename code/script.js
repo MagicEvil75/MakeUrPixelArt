@@ -1091,6 +1091,27 @@ $('btnToEdit').addEventListener('click', () => showView(2));
 $('btnBack').addEventListener('click', () => showView(1));
 window.addEventListener('resize', layoutViews);
 
+/* ------------------------------ aide ------------------------------ */
+
+const helpDialog = $('helpDialog');
+
+// Ouvrir la fenêtre d'aide.
+$('btnHelp').addEventListener('click', () => {
+  helpDialog.showModal();
+});
+
+// Fermer la fenêtre d'aide.
+$('btnCloseHelp').addEventListener('click', () => {
+  helpDialog.close();
+});
+
+// Fermer en cliquant sur l'arrière-plan de la fenêtre.
+helpDialog.addEventListener('click', (e) => {
+  if (e.target === helpDialog) {
+    helpDialog.close();
+  }
+});
+
 /* ------------------------------ retouche ------------------------------ */
 
 function setTool(t) {
@@ -1549,7 +1570,7 @@ function isTyping(e) {
 }
 
 window.addEventListener('keydown', (e) => {
-  if (isTyping(e)) return;
+  if (helpDialog.open || isTyping(e)) return;
   const mod = e.ctrlKey || e.metaKey;
   const k = e.key.toLowerCase();
 
@@ -1580,7 +1601,12 @@ window.addEventListener('keydown', (e) => {
 });
 
 window.addEventListener('keyup', (e) => {
-  if (e.code === 'Space' && spaceDown) { e.preventDefault(); setSpace(false); }
+  if (helpDialog.open) return;
+
+  if (e.code === 'Space' && spaceDown) {
+    e.preventDefault();
+    setSpace(false);
+  }
 });
 window.addEventListener('blur', () => setSpace(false));
 

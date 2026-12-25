@@ -220,3 +220,87 @@ canvas.px, #previewCanvas, #editCanvas { image-rendering: pixelated; }
   .editbox { height: 60vh; }
   .export { margin-left: 0; }
 }
+
+/* ---------- fenêtre d'aide ---------- */
+#helpDialog {
+  width: min(1000px, 90vw);
+  max-width: 1000px;
+  max-height: 85vh;
+  padding: 0;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+#helpDialog::backdrop {
+  background: rgba(0, 0, 0, .7);
+  backdrop-filter: blur(4px);
+}
+
+.help-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.help-header h2 {
+  margin: 0;
+}
+
+.help-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  max-height: calc(85vh - 60px);
+}
+
+.help-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+}
+
+.help-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 6px 8px;
+  border-radius: 6px;
+}
+
+.help-nav a:hover {
+  color: var(--text);
+  background: var(--panel-2);
+}
+
+.help-content {
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.help-content section + section {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.help-content h3 {
+  margin-top: 0;
+}
+
+@media (max-width: 650px) {
+  .help-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .help-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+}

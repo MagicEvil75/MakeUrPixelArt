@@ -14,6 +14,7 @@
   <nav class="steps">
     <button id="tab1" class="tab active" type="button">1 · Conversion</button>
     <button id="tab2" class="tab" type="button" disabled>2 · Retouche</button>
+    <button id="btnHelp" class="tab" type="button">? · Aide</button>
   </nav>
   <div class="export">
     <label>Export
@@ -263,6 +264,61 @@
 </main>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
+<dialog id="helpDialog">
+  <header class="help-header">
+    <h2>Mode d'emploi — MakeUrPixelArt</h2>
+    <button id="btnCloseHelp" type="button" aria-label="Fermer">✕</button>
+  </header>
+
+  <div class="help-layout">
+    <nav class="help-nav" aria-label="Sommaire du mode d'emploi">
+      <a href="#help-intro">Introduction</a>
+      <a href="#help-conversion">1. Conversion</a>
+      <a href="#help-pipettes">Pipettes et cadrage</a>
+      <a href="#help-retouch">2. Retouches</a>
+      <a href="#help-tools">Outils</a>
+      <a href="#help-effects">Réglages et effets</a>
+      <a href="#help-shortcuts">Raccourcis</a>
+    </nav>
+
+    <article class="help-content">
+      <section id="help-intro">
+        <h3>Bienvenue sur MakeUrPixelArt</h3>
+        <p>Ce mode d'emploi vous accompagne dans la conversion d'une image en pixel art et dans sa retouche.</p>
+      </section>
+
+      <section id="help-conversion">
+        <h3>1. Conversion de l'image</h3>
+        <p>Contenu à compléter à partir du README.</p>
+      </section>
+
+      <section id="help-pipettes">
+        <h3>Pipettes et cadrage</h3>
+        <p>Contenu à compléter à partir du README.</p>
+      </section>
+
+      <section id="help-retouch">
+        <h3>2. Retouches</h3>
+        <p>Contenu à compléter à partir du README.</p>
+      </section>
+
+      <section id="help-tools">
+        <h3>Les outils</h3>
+        <p>Contenu à compléter à partir du README.</p>
+      </section>
+
+      <section id="help-effects">
+        <h3>Réglages et effets</h3>
+        <p>Contenu à compléter à partir du README.</p>
+      </section>
+
+      <section id="help-shortcuts">
+        <h3>Raccourcis clavier</h3>
+        <p>Contenu à compléter à partir du README.</p>
+      </section>
+    </article>
+  </div>
+</dialog>
 <script src="code/script.js"></script>
 </body>
 </html>
