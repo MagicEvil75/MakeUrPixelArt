@@ -280,6 +280,17 @@ canvas.px, #previewCanvas, #editCanvas { image-rendering: pixelated; }
   overflow-y: auto;
 }
 
+.help-category.help-link {
+  width: 100%;
+  cursor: pointer;
+}
+
+.help-category.help-link:hover {
+  color: var(--text);
+  border-color: transparent;
+  background: transparent;
+}
+
 .help-category {
   margin: 14px 0 4px;
   color: var(--muted);

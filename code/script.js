@@ -1095,37 +1095,35 @@ window.addEventListener('resize', layoutViews);
 
 const helpDialog = $('helpDialog');
 const helpContent = helpDialog.querySelector('.help-content');
+// Mémorise le dernier chapitre consulté.
+let currentHelpTarget = 'intro';
 
 // Afficher une page ou un chapitre précis.
 function showHelpTarget(targetId) {
   const target = $(targetId);
-
   if (!target) return;
 
-  // Trouver la page qui contient le chapitre.
   const page = target.classList.contains('help-page')
     ? target
     : target.closest('.help-page');
 
   if (!page) return;
 
-  // Masquer toutes les pages sauf celle qui nous intéresse.
+  // Mémoriser le chapitre sélectionné.
+  currentHelpTarget = targetId;
+
+  // Afficher uniquement la page correspondante.
   helpDialog.querySelectorAll('.help-page').forEach((item) => {
     item.classList.toggle('active', item === page);
   });
 
-  // Mettre à jour la sélection dans le sommaire.
-  helpDialog.querySelectorAll('.help-link').forEach((link) => {
-    const active = link.dataset.helpTarget === targetId;
+  // Mettre à jour le sommaire.
+  updateHelpNavigation(targetId);
 
-    link.classList.toggle('active', active);
-    link.setAttribute('aria-current', active ? 'page' : 'false');
-  });
-
-  // Revenir en haut de la page avant de faire défiler.
+  // Revenir en haut de la page.
   helpContent.scrollTop = 0;
 
-  // Si un chapitre précis a été demandé, descendre jusqu'à lui.
+  // Défiler jusqu'au chapitre demandé.
   if (target !== page) {
     requestAnimationFrame(() => {
       const contentTop = helpContent.getBoundingClientRect().top;
@@ -1139,6 +1137,56 @@ function showHelpTarget(targetId) {
   }
 }
 
+// Mettre à jour visuellement le chapitre actif dans le sommaire.
+function updateHelpNavigation(targetId) {
+  helpDialog.querySelectorAll('.help-link').forEach((link) => {
+    const active = link.dataset.helpTarget === targetId;
+
+    link.classList.toggle('active', active);
+
+    if (active) {
+      link.setAttribute('aria-current', 'page');
+    } else {
+      link.removeAttribute('aria-current');
+    }
+  });
+}
+
+// Détecter le chapitre actuellement visible pendant le défilement.
+function updateHelpChapterOnScroll() {
+  const activePage = helpDialog.querySelector('.help-page.active');
+
+  if (!activePage) return;
+
+  // Les pages Introduction et Raccourcis n'ont pas de sous-chapitres.
+  const chapters = activePage.querySelectorAll('.help-chapter');
+
+  if (chapters.length === 0) {
+    updateHelpNavigation(activePage.id);
+    currentHelpTarget = activePage.id;
+    return;
+  }
+
+  const contentTop = helpContent.getBoundingClientRect().top;
+  const threshold = 100;
+
+  let currentChapter = chapters[0];
+
+  chapters.forEach((chapter) => {
+    const chapterTop = chapter.getBoundingClientRect().top;
+
+    if (chapterTop <= contentTop + threshold) {
+      currentChapter = chapter;
+    }
+  });
+
+  currentHelpTarget = currentChapter.id;
+  updateHelpNavigation(currentChapter.id);
+}
+
+// Actualiser le sommaire pendant le défilement.
+helpContent.addEventListener('scroll', updateHelpChapterOnScroll);
+
 // Navigation du sommaire.
 helpDialog.querySelector('.help-nav').addEventListener('click', (e) => {
   const button = e.target.closest('.help-link');
@@ -1148,14 +1196,27 @@ helpDialog.querySelector('.help-nav').addEventListener('click', (e) => {
   showHelpTarget(button.dataset.helpTarget);
 });
 
+// Prise en charge du clavier pour la navigation dans le sommaire.
+helpDialog.querySelector('.help-nav').addEventListener('keydown', (e) => {
+  const category = e.target.closest('.help-category');
+  if (!category) return;
+
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    showHelpTarget(category.dataset.helpTarget);
+  }
+});
+
 // Ouvrir la fenêtre d'aide.
 function openHelp() {
   setSpace(false);
 
-  // L'introduction est toujours affichée par défaut.
-  showHelpTarget('intro');
-
   if (!helpDialog.open) {
+    // Restaurer la dernière page consultée si nécessaire.
+    if (!helpDialog.querySelector('.help-page.active')) {
+      showHelpTarget(currentHelpTarget);
+    }
+
     helpDialog.showModal();
   }
 }
