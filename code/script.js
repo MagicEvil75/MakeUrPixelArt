@@ -1160,28 +1160,26 @@ function updateHelpChapterOnScroll() {
 
   const chapters = activePage.querySelectorAll('.help-chapter');
 
-  // Les pages sans sous-chapitres.
   if (chapters.length === 0) {
     currentHelpTarget = activePage.id;
     updateHelpNavigation(activePage.id);
     return;
   }
 
-  // Vérifier si l'utilisateur est arrivé tout en bas.
-  const isAtBottom =
-    helpContent.scrollTop + helpContent.clientHeight >=
-    helpContent.scrollHeight - 5;
+  const lastChapter = chapters[chapters.length - 1];
 
-  // Au bas de la page, sélectionner systématiquement le dernier chapitre.
+  // Détection robuste de la fin du défilement.
+  const maxScroll = helpContent.scrollHeight - helpContent.clientHeight;
+  const isAtBottom = helpContent.scrollTop >= maxScroll - 80;
+
+  // Si l'utilisateur approche de la fin, sélectionner le dernier chapitre.
   if (isAtBottom) {
-    const lastChapter = chapters[chapters.length - 1];
-
     currentHelpTarget = lastChapter.id;
     updateHelpNavigation(lastChapter.id);
     return;
   }
 
-  // Repérer le chapitre qui traverse le milieu de la zone de lecture.
+  // Sinon, sélectionner le chapitre traversant le milieu de la lecture.
   const referencePosition =
     helpContent.getBoundingClientRect().top +
     helpContent.clientHeight / 2;
@@ -1189,9 +1187,7 @@ function updateHelpChapterOnScroll() {
   let currentChapter = chapters[0];
 
   chapters.forEach((chapter) => {
-    const chapterTop = chapter.getBoundingClientRect().top;
-
-    if (chapterTop <= referencePosition) {
+    if (chapter.getBoundingClientRect().top <= referencePosition) {
       currentChapter = chapter;
     }
   });
