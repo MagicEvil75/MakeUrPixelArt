@@ -1139,14 +1139,22 @@ function showHelpTarget(targetId) {
 
 // Mettre à jour visuellement le chapitre actif dans le sommaire.
 function updateHelpNavigation(targetId) {
-  // Une page à chapitres (Conversion, Retouche) met en avant son premier chapitre.
   const t = $(targetId);
-  const firstChapter = t && t.classList.contains('help-page') ? t.querySelector('.help-chapter') : null;
+  if (!t) return;
+  const page = t.classList.contains('help-page') ? t : t.closest('.help-page');
+  const pageId = page ? page.id : targetId;
+
+  // Une page à chapitres (Conversion, Retouche) met en avant son premier chapitre.
+  const firstChapter = t.classList.contains('help-page') ? t.querySelector('.help-chapter') : null;
   const resolved = firstChapter ? firstChapter.id : targetId;
 
   helpDialog.querySelectorAll('.help-link').forEach((link) => {
-    // Les titres de catégorie ne sont jamais surlignés : seul l'élément précis l'est.
-    const active = !link.classList.contains('help-category') && link.dataset.helpTarget === resolved;
+    // Titre de section : surligné tant que sa page est affichée.
+    // Chapitre / entrée simple : surligné s'il est celui en cours.
+    const isCategory = link.classList.contains('help-category');
+    const active = isCategory
+      ? link.dataset.helpTarget === pageId
+      : link.dataset.helpTarget === resolved;
 
     link.classList.toggle('active', active);
 
@@ -1204,6 +1212,9 @@ function updateHelpChapterOnScroll() {
 // Actualiser le sommaire pendant le défilement.
 helpContent.addEventListener('scroll', updateHelpChapterOnScroll);
 
+// État initial : l'introduction est affichée et surlignée dans le sommaire.
+updateHelpNavigation(currentHelpTarget);
+
 // Navigation du sommaire.
 helpDialog.querySelector('.help-nav').addEventListener('click', (e) => {
   const button = e.target.closest('.help-link');
@@ -1236,6 +1247,9 @@ function openHelp() {
 
     helpDialog.showModal();
   }
+
+  // Sommaire à jour dès l'ouverture (y compris sur l'introduction par défaut).
+  updateHelpNavigation(currentHelpTarget);
 }
 
 $('btnHelp').addEventListener('click', openHelp);
