@@ -100,7 +100,7 @@ isoler un personnage ou un objet sans consacrer une partie de la
 résolution au fond.
 
 1.  Dans les commandes situées au-dessus de l'image originale, choisir
-    le mode **Recadrer**.
+    le mode **Recadrer** (ou appuyer sur **`R`**).
 2.  Cliquer sur l'image et faire glisser le curseur pour dessiner un
     rectangle.
 3.  Ajuster la sélection si nécessaire :
@@ -122,7 +122,8 @@ Autres commandes :
 Le recadrage est effectué à partir de l'image d'origine : il ne se
 limite pas à découper une version déjà réduite.
 
-**Raccourcis clavier :** - **`Entrée`** : appliquer le recadrage
+**Raccourcis clavier :** - **`R`** : passer en mode Recadrer (ou revenir
+au mode Pipettes). - **`Entrée`** : appliquer le recadrage
 lorsqu'une sélection est active. - **`Échap`** : supprimer la sélection
 en cours. - **`Ctrl + Z`** : revenir à l'image complète.
 
@@ -258,8 +259,11 @@ Cette option est particulièrement utile pour prélever la couleur d'un
 contour fin sans obtenir une couleur intermédiaire entre le contour et
 son arrière-plan.
 
-**Raccourcis clavier :** aucun raccourci dédié à la pose, au déplacement
-ou à la suppression des pipettes.
+**Raccourci clavier : `M`** --- active ou désactive la **Pipette
+magnétique**.
+
+Aucun autre raccourci dédié à la pose, au déplacement ou à la
+suppression des pipettes.
 
 ## 1.8. Régler l'influence des pipettes
 
@@ -567,6 +571,12 @@ et, si nécessaire, le facteur d'agrandissement.
 
   `Clic molette + glisser`   Déplacer la vue         Conversion
 
+  `R`                        Mode Recadrer /         Conversion
+                             mode Pipettes           
+
+  `M`                        Activer / désactiver la Conversion
+                             pipette magnétique      
+
   `T`                        Activer / désactiver la Conversion
                              détection des traits    
                              fins                    
@@ -574,14 +584,15 @@ et, si nécessaire, le facteur d'agrandissement.
   `C`                        Activer / désactiver    Conversion
                              Favoriser le contraste  
 
+  `Entrée`                   Valider le recadrage    Conversion
+                             après sélection 
+
+  `Echap`                    Sortir du mode          Conversion
+                             recadrage sans valider
+                             les changements
+
   `Ctrl + Z`                 Revenir à l'image       Conversion
                              complète                
-
-  `Entrée`                   Appliquer le recadrage  Conversion et Retouche
-                             sélectionné             
-
-  `Échap`                    Désélectionner le       Conversion et Retouche
-                             rectangle               
 
   `P`                        Crayon                  Retouche
 

@@ -1139,8 +1139,14 @@ function showHelpTarget(targetId) {
 
 // Mettre à jour visuellement le chapitre actif dans le sommaire.
 function updateHelpNavigation(targetId) {
+  // Une page à chapitres (Conversion, Retouche) met en avant son premier chapitre.
+  const t = $(targetId);
+  const firstChapter = t && t.classList.contains('help-page') ? t.querySelector('.help-chapter') : null;
+  const resolved = firstChapter ? firstChapter.id : targetId;
+
   helpDialog.querySelectorAll('.help-link').forEach((link) => {
-    const active = link.dataset.helpTarget === targetId;
+    // Les titres de catégorie ne sont jamais surlignés : seul l'élément précis l'est.
+    const active = !link.classList.contains('help-category') && link.dataset.helpTarget === resolved;
 
     link.classList.toggle('active', active);
 
@@ -1736,6 +1742,8 @@ window.addEventListener('keydown', (e) => {
     if (mod || e.altKey) return;
     if (k === 'c') toggleOption('contrast', 'Favoriser le contraste');
     else if (k === 't') toggleOption('lines', 'Détection des traits fins');
+    else if (k === 'm') toggleOption('magnet', 'Pipette magnétique');
+    else if (k === 'r') setSrcMode(state.srcMode === 'crop' ? 'pick' : 'crop');
     else if (k === 'enter' && srcSel.sel && state.srcMode === 'crop') { e.preventDefault(); applySrcCrop(); }
     else if (k === 'escape' && srcSel.sel) srcSel.clear();
     return;
