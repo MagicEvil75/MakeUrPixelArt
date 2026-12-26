@@ -1804,7 +1804,7 @@ window.addEventListener('keydown', (e) => {
   if (mod || e.altKey) return;
   if (k === 'enter' && editSel.sel) { e.preventDefault(); applyCrop(); return; }
   if (k === 'escape' && editSel.sel) { editSel.clear(); return; }
-  const tools = { p: 'pen', e: 'eraser', f: 'fill', w: 'wand', o: 'outline', i: 'pick', c: 'crop' };
+  const tools = { p: 'pen', e: 'eraser', f: 'fill', w: 'wand', o: 'outline', i: 'pick', r: 'crop' };
   if (tools[k]) setTool(tools[k]);
 });
 
