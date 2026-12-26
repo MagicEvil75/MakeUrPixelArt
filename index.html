@@ -5,22 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MakeUrPixelArt – images en pixel art</title>
 <meta name="description" content="MakeUrPixelArt : transformez une image en pixel art guidé par des pipettes de couleurs, retouchez-la au pixel près, recadrez-la et téléchargez-la.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2032%2032%27%20shape-rendering=%27crispEdges%27%3E%3Crect%20width=%2732%27%20height=%2732%27%20fill=%27%23000%27/%3E%3Crect%20x=%272%27%20y=%272%27%20width=%2728%27%20height=%2728%27%20fill=%27%23fff1e8%27/%3E%3Crect%20x=%274%27%20y=%274%27%20width=%2712%27%20height=%2712%27%20fill=%27%23ffec27%27/%3E%3Crect%20x=%2716%27%20y=%274%27%20width=%2712%27%20height=%2712%27%20fill=%27%23ff77a8%27/%3E%3Crect%20x=%274%27%20y=%2716%27%20width=%2712%27%20height=%2712%27%20fill=%27%2300e436%27/%3E%3Crect%20x=%2716%27%20y=%2716%27%20width=%2712%27%20height=%2712%27%20fill=%27%2329adff%27/%3E%3C/svg%3E">
 <meta name="theme-color" content="#080918">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-<!-- Notre thème arcade doit rester chargé APRÈS Bootstrap -->
 <link rel="stylesheet" href="code/style.css?v=3">
 </head>
-<body>
 
+<body>
 <header class="topbar">
   <h1><span class="logo" aria-hidden="true"></span>MakeUrPixelArt</h1>
   <nav class="steps">
-    <button id="tab1" class="btn btn-secondary tab active" type="button">1 · Conversion</button>
-    <button id="tab2" class="btn btn-secondary tab" type="button" disabled>2 · Retouche</button>
-    <button id="btnHelp" class="btn btn-secondary tab" type="button">? · Aide</button>
+    <button id="tab1" class="btn btn-secondary tab active" type="button" title="Passer en mode conversion">1 · Conversion</button>
+    <button id="tab2" class="btn btn-secondary tab" type="button" disabled title="Passer en mode retouche">2 · Retouche</button>
+    <button id="btnHelp" class="btn btn-secondary tab" type="button" title="Afficher l’aide (F1)">? · Aide</button>
   </nav>
   <div class="export">
     <label>Export
@@ -34,7 +34,7 @@
       </select>
     </label>
     <span id="exportInfo" class="muted"></span>
-    <button id="btnDownload" class="btn btn-primary" type="button" disabled>Télécharger PNG</button>
+    <button id="btnDownload" class="btn btn-primary" type="button" disabled title="Télécharger le pixel art">Télécharger PNG</button>
   </div>
 </header>
 
@@ -43,7 +43,7 @@
   <aside class="panel">
     <section>
       <h2>Image source</h2>
-      <button class="btn btn-secondary" id="btnOpen" type="button">Choisir une image…</button>
+      <button class="btn btn-secondary" id="btnOpen" type="button" title="Choisir une image sur l’ordinateur (ou Ctrl+V pour coller)">Choisir une image…</button>
       <input id="fileInput" type="file" accept="image/*" hidden>
     </section>
 
@@ -56,12 +56,12 @@
           <input class="form-control form-control-sm" type="number" id="widthNum" min="8" max="256" value="64">
         </div>
         <div class="chips">
-          <button type="button" class="btn btn-secondary btn-sm chip" data-w="16">16</button>
-          <button type="button" class="btn btn-secondary btn-sm chip" data-w="32">32</button>
-          <button type="button" class="btn btn-secondary btn-sm chip" data-w="64">64</button>
-          <button type="button" class="btn btn-secondary btn-sm chip" data-w="96">96</button>
-          <button type="button" class="btn btn-secondary btn-sm chip" data-w="128">128</button>
-          <button type="button" class="btn btn-secondary btn-sm chip" data-w="256">256</button>
+          <button type="button" class="btn btn-secondary btn-sm chip" data-w="16" title="Largeur de sortie : 16 px">16</button>
+          <button type="button" class="btn btn-secondary btn-sm chip" data-w="32" title="Largeur de sortie : 32 px">32</button>
+          <button type="button" class="btn btn-secondary btn-sm chip" data-w="64" title="Largeur de sortie : 64 px">64</button>
+          <button type="button" class="btn btn-secondary btn-sm chip" data-w="96" title="Largeur de sortie : 96 px">96</button>
+          <button type="button" class="btn btn-secondary btn-sm chip" data-w="128" title="Largeur de sortie : 128 px">128</button>
+          <button type="button" class="btn btn-secondary btn-sm chip" data-w="256" title="Largeur de sortie : 256 px">256</button>
         </div>
       </section>
 
@@ -69,10 +69,10 @@
         <h2>Cadrage</h2>
         <div id="srcCropInfo" class="muted">Aucune sélection</div>
         <div class="inline">
-          <button id="btnSrcCrop" type="button" class="btn btn-primary" disabled>Recadrer</button>
-          <button class="btn btn-secondary" id="btnSrcCropClear" type="button" disabled>Désélectionner</button>
+          <button id="btnSrcCrop" type="button" class="btn btn-primary" disabled title="Appliquer le recadrage (Entrée)">Recadrer</button>
+          <button class="btn btn-secondary" id="btnSrcCropClear" type="button" disabled title="Retirer le rectangle de sélection (Échap)">Désélectionner</button>
         </div>
-        <button id="btnSrcReset" type="button" class="btn btn-secondary btn-sm" disabled>Revenir à l’image complète</button>
+        <button id="btnSrcReset" type="button" class="btn btn-secondary btn-sm" disabled title="Revenir à l’image complète (Ctrl+Z)">Revenir à l’image complète</button>
       </section>
 
       <section>
@@ -90,7 +90,7 @@
       <section>
         <h2>Pipettes guides <span id="pickCount" class="muted">0/32</span></h2>
         <div id="pickList" class="picklist"></div>
-        <button id="btnClearPicks" type="button" class="btn btn-secondary btn-sm">Tout effacer</button>
+        <button id="btnClearPicks" type="button" class="btn btn-secondary btn-sm" title="Supprimer toutes les pipettes">Tout effacer</button>
 
         <label class="row-label">Priorité des guides <output id="priorityOut">70</output>&nbsp;%</label>
         <input class="form-range" type="range" id="priority" min="0" max="100" value="70">
@@ -98,15 +98,15 @@
         <label class="row-label">Tolérance de couleur <output id="tolOut">50</output></label>
         <input class="form-range" type="range" id="tol" min="5" max="300" value="50">
 
-        <label class="check"><input class="form-check-input" type="checkbox" id="magnet" checked> Pipette magnétique (vise les traits sombres fins)</label>
+        <label class="check" title="Pipette magnétique (M)"><input class="form-check-input" type="checkbox" id="magnet" checked> Pipette magnétique (vise les traits sombres fins)</label>
         <label class="check"><input class="form-check-input" type="checkbox" id="exact" checked> Utiliser la couleur exacte de la pipette</label>
         <label class="check"><input class="form-check-input" type="checkbox" id="snap"> Limiter la palette aux pipettes</label>
-        <label class="check"><input class="form-check-input" type="checkbox" id="contrast"> Favoriser le contraste <kbd>C</kbd></label>
+        <label class="check" title="Favoriser le contraste (C)"><input class="form-check-input" type="checkbox" id="contrast"> Favoriser le contraste</label>
       </section>
 
       <section>
         <h2>Traits fins</h2>
-        <label class="check"><input class="form-check-input" type="checkbox" id="lines"> Détecter et préserver les traits fins sombres <kbd>T</kbd></label>
+        <label class="check" title="Détecter les traits fins (T)"><input class="form-check-input" type="checkbox" id="lines"> Détecter et préserver les traits fins sombres</label>
         <div id="lineOpts" class="dim">
           <label class="row-label">Sensibilité <output id="lineSensOut">45</output></label>
           <input class="form-range" type="range" id="lineSens" min="8" max="150" value="45">
@@ -135,14 +135,14 @@
         <figcaption><span>Original <span id="srcInfo" class="muted"></span></span></figcaption>
         <div class="bar">
           <div class="seg" id="srcMode">
-            <button type="button" class="btn btn-secondary btn-sm segbtn active" data-mode="pick">Pipettes</button>
-            <button type="button" class="btn btn-secondary btn-sm segbtn" data-mode="crop">Recadrer</button>
+            <button type="button" class="btn btn-secondary btn-sm segbtn active" data-mode="pick" title="Mode pipettes : poser des couleurs guides (R pour basculer)">Pipettes</button>
+            <button type="button" class="btn btn-secondary btn-sm segbtn" data-mode="crop" title="Mode recadrage : tracer un rectangle (R pour basculer)">Recadrer</button>
           </div>
           <div class="zoomctl">
-            <button class="btn btn-secondary btn-sm" id="srcZoomOutBtn" type="button" aria-label="Dézoomer">−</button>
+            <button class="btn btn-secondary btn-sm" id="srcZoomOutBtn" type="button" aria-label="Dézoomer" title="Dézoomer (Ctrl + molette)">−</button>
             <output id="srcZoomVal">×1</output>
-            <button class="btn btn-secondary btn-sm" id="srcZoomInBtn" type="button" aria-label="Zoomer">+</button>
-            <button id="srcZoomFit" type="button" class="btn btn-secondary btn-sm">Ajuster</button>
+            <button class="btn btn-secondary btn-sm" id="srcZoomInBtn" type="button" aria-label="Zoomer" title="Zoomer (Ctrl + molette)">+</button>
+            <button id="srcZoomFit" type="button" class="btn btn-secondary btn-sm" title="Afficher l’image entière">Ajuster</button>
           </div>
         </div>
         <div class="box" id="srcBox">
@@ -161,7 +161,7 @@
         <figcaption><span>Résultat <span id="outInfo" class="muted"></span></span></figcaption>
         <div class="bar">
           <span></span>
-          <button id="btnToEdit" type="button" class="btn btn-primary btn-sm">Retoucher →</button>
+          <button id="btnToEdit" type="button" class="btn btn-primary btn-sm" title="Passer à la retouche pixel par pixel">Retoucher →</button>
         </div>
         <div class="box" id="outBox">
           <div class="stage checker" id="outStage">
@@ -179,13 +179,13 @@
     <section>
       <h2>Outils</h2>
       <div class="tools" id="tools">
-        <button type="button" class="btn btn-secondary tool active" data-tool="pen" title="Crayon (P)">Crayon <kbd>P</kbd></button>
-        <button type="button" class="btn btn-secondary tool" data-tool="eraser" title="Gomme (E)">Gomme <kbd>E</kbd></button>
-        <button type="button" class="btn btn-secondary tool" data-tool="fill" title="Pot de peinture (F)">Remplir <kbd>F</kbd></button>
-        <button type="button" class="btn btn-secondary tool" data-tool="wand" title="Baguette : efface une zone, par exemple le fond (W)">Effacer zone <kbd>W</kbd></button>
-        <button type="button" class="btn btn-secondary tool" data-tool="outline" title="Contour : trace le pourtour d’une zone de couleur (O)">Contour <kbd>O</kbd></button>
-        <button type="button" class="btn btn-secondary tool" data-tool="pick" title="Pipette (I) · ou Alt + clic avec n’importe quel outil">Pipette <kbd>I</kbd></button>
-        <button type="button" class="btn btn-secondary tool" data-tool="crop" title="Recadrer : tracez un rectangle (C)">Recadrer <kbd>C</kbd></button>
+        <button type="button" class="btn btn-secondary tool active" data-tool="pen" title="Crayon (P)">Crayon</button>
+        <button type="button" class="btn btn-secondary tool" data-tool="eraser" title="Gomme (E)">Gomme</button>
+        <button type="button" class="btn btn-secondary tool" data-tool="fill" title="Pot de peinture (F)">Remplir</button>
+        <button type="button" class="btn btn-secondary tool" data-tool="wand" title="Baguette : efface une zone, par exemple le fond (W)">Effacer zone</button>
+        <button type="button" class="btn btn-secondary tool" data-tool="outline" title="Contour : trace le pourtour d’une zone de couleur (O)">Contour</button>
+        <button type="button" class="btn btn-secondary tool" data-tool="pick" title="Pipette (I) · ou Alt + clic avec n’importe quel outil">Pipette</button>
+        <button type="button" class="btn btn-secondary tool" data-tool="crop" title="Recadrer : tracez un rectangle (C)">Recadrer</button>
       </div>
 
       <div id="outlineOpts" hidden>
@@ -209,13 +209,13 @@
     <section>
       <h2>Édition</h2>
       <div class="inline">
-        <button class="btn btn-secondary" id="btnUndo" type="button" disabled>↶ Annuler</button>
-        <button class="btn btn-secondary" id="btnRedo" type="button" disabled>↷ Rétablir</button>
+        <button class="btn btn-secondary" id="btnUndo" type="button" disabled title="Annuler (Ctrl+Z)">↶ Annuler</button>
+        <button class="btn btn-secondary" id="btnRedo" type="button" disabled title="Rétablir (Ctrl+Y)">↷ Rétablir</button>
       </div>
       <div class="inline">
-        <button class="btn btn-secondary btn-sm" id="btnZoomOut" type="button" aria-label="Dézoomer">−</button>
+        <button class="btn btn-secondary btn-sm" id="btnZoomOut" type="button" aria-label="Dézoomer" title="Dézoomer (Ctrl + molette)">−</button>
         <span>Zoom <output id="zoomOut">8×</output></span>
-        <button class="btn btn-secondary btn-sm" id="btnZoomIn" type="button" aria-label="Zoomer">+</button>
+        <button class="btn btn-secondary btn-sm" id="btnZoomIn" type="button" aria-label="Zoomer" title="Zoomer (Ctrl + molette)">+</button>
       </div>
       <label class="check"><input class="form-check-input" type="checkbox" id="showGrid" checked> Afficher la grille</label>
     </section>
@@ -224,10 +224,10 @@
       <h2>Recadrage</h2>
       <div id="cropInfo" class="muted">Aucune sélection</div>
       <div class="inline">
-        <button id="btnCrop" type="button" class="btn btn-primary" disabled>Recadrer</button>
-        <button class="btn btn-secondary" id="btnCropClear" type="button" disabled>Désélectionner</button>
+        <button id="btnCrop" type="button" class="btn btn-primary" disabled title="Appliquer le recadrage (Entrée)">Recadrer</button>
+        <button class="btn btn-secondary" id="btnCropClear" type="button" disabled title="Retirer le rectangle de sélection (Échap)">Désélectionner</button>
       </div>
-      <button id="btnTrim" type="button" class="btn btn-secondary btn-sm">Rogner les bords transparents</button>
+      <button id="btnTrim" type="button" class="btn btn-secondary btn-sm" title="Supprimer les marges transparentes autour du dessin">Rogner les bords transparents</button>
     </section>
 
     <section>
@@ -236,7 +236,7 @@
     </section>
 
     <section>
-      <button id="btnBack" type="button" class="btn btn-secondary btn-sm">← Retour aux réglages</button>
+      <button id="btnBack" type="button" class="btn btn-secondary btn-sm" title="Revenir à la conversion (efface les retouches)">← Retour aux réglages</button>
       <p class="hint">Revenir aux réglages régénère l’image et efface les retouches.</p>
     </section>
   </aside>
@@ -260,7 +260,7 @@
 <dialog id="helpDialog">
   <header class="help-header">
     <h2>Mode d'emploi — MakeUrPixelArt</h2>
-    <button id="btnCloseHelp" type="button" class="btn btn-primary btn-sm"
+    <button id="btnCloseHelp" type="button" class="btn btn-primary btn-sm" title="Fermer l’aide (Échap)"
             aria-label="Fermer">✕</button>
   </header>
 

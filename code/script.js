@@ -624,13 +624,45 @@ function scheduleGenerate() {
   genTimer = setTimeout(generate, 50);
 }
 
+// Région de l'image de travail sous le rectangle de recadrage (aperçu en temps réel), ou null.
+function previewRegion() {
+  if (!state.src) return null;
+  const r = srcSel.rect();
+  return r && r.w >= 4 && r.h >= 4 ? r : null;
+}
+function cropArray(arr, srcW, r, Type) {
+  const out = new Type(r.w * r.h);
+  for (let y = 0; y < r.h; y++) {
+    const o = (r.y + y) * srcW + r.x;
+    out.set(arr.subarray(o, o + r.w), y * r.w);
+  }
+  return out;
+}
+function cropSource(src, r) {
+  const data = new Uint8ClampedArray(r.w * r.h * 4);
+  for (let y = 0; y < r.h; y++) {
+    const o = ((r.y + y) * src.w + r.x) * 4;
+    data.set(src.data.subarray(o, o + r.w * 4), y * r.w * 4);
+  }
+  return { w: r.w, h: r.h, data };
+}
+
 function generate() {
   clearTimeout(genTimer);
   genPending = false;
   if (!state.src) return;
   const P = readParams();
   const mask = (P.lines || $('showLines').checked) ? getLineMask() : null;
-  state.art = pixelate(state.src, P, state.picks, P.lines ? mask : null, P.lines && P.thin ? getLineSkeleton() : null);
+  let src = state.src, lm = P.lines ? mask : null, sk = P.lines && P.thin ? getLineSkeleton() : null;
+  const pv = previewRegion();
+  if (pv) {
+    // Aperçu : seule la zone du rectangle est pixellisée (les traits sont détectés sur l'image entière).
+    const W0 = state.src.w;
+    src = cropSource(state.src, pv);
+    if (lm) lm = cropArray(lm, W0, pv, Uint8Array);
+    if (sk) sk = cropArray(sk, W0, pv, Uint8Array);
+  }
+  state.art = pixelate(src, P, state.picks, lm, sk);
   drawLineOverlay(mask);
   state.dirty = false;
   state.undo = [];
@@ -695,7 +727,7 @@ function updateInfo() {
   const a = state.art;
   if (!a) return;
   const txt = `${a.w} × ${a.h} px · ${countColors(a)} couleur(s)`;
-  $('outInfo').textContent = txt;
+  $('outInfo').textContent = txt + (previewRegion() ? ' · aperçu de la sélection' : '');
   $('editInfo').textContent = txt;
   const s = parseInt($('exportScale').value, 10);
   $('exportInfo').textContent = `${a.w * s} × ${a.h * s} px`;
@@ -703,8 +735,10 @@ function updateInfo() {
 
 function updateSizeOut() {
   const W = clamp(parseInt($('width').value, 10) || 64, 8, 256);
+  const pv = previewRegion();
+  const sw = pv ? pv.w : state.src && state.src.w, sh = pv ? pv.h : state.src && state.src.h;
   $('widthOut').textContent = state.src
-    ? `${W} × ${Math.max(1, Math.round((W * state.src.h) / state.src.w))} px`
+    ? `${W} × ${Math.max(1, Math.round((W * sh) / sw))} px`
     : `${W} px`;
 }
 
@@ -804,6 +838,8 @@ function updateSrcCropUi() {
   } else {
     $('srcCropInfo').textContent = 'Aucune sélection';
   }
+  // Aperçu en temps réel du résultat pour la zone sélectionnée.
+  if (state.src) { updateSizeOut(); scheduleGenerate(); }
 }
 
 function applySrcCrop() {
@@ -1791,3 +1827,81 @@ updateSrcCropUi();
 updateEditCropUi();
 renderPickList();
 setColor(state.color);
+
+/* ------------------------------ infobulles ------------------------------ */
+
+// Remplace les infobulles natives (non stylables) par une infobulle aux couleurs du site.
+// Le texte reste écrit dans l'attribut title du HTML : il est déplacé dans data-tip au premier survol.
+(function setupTooltips() {
+  const tip = document.createElement('div');
+  tip.className = 'arcade-tip';
+  tip.setAttribute('role', 'tooltip');
+  tip.hidden = true;
+  document.body.appendChild(tip);
+
+  let timer = 0, current = null;
+
+  function hide() {
+    clearTimeout(timer);
+    tip.hidden = true;
+    tip.classList.remove('show');
+    current = null;
+  }
+
+  function place(el) {
+    // Dans la fenêtre d'aide (couche supérieure), l'infobulle doit être dedans pour rester visible.
+    const host = document.querySelector('dialog[open]') || document.body;
+    if (tip.parentNode !== host) host.appendChild(tip);
+    tip.hidden = false;
+    const r = el.getBoundingClientRect(), t = tip.getBoundingClientRect();
+    const gap = 10;
+    let top = r.top - t.height - gap;
+    if (top < 4) top = r.bottom + gap;                       // pas de place au-dessus : en dessous
+    let left = r.left + r.width / 2 - t.width / 2;
+    left = Math.max(6, Math.min(left, window.innerWidth - t.width - 6));
+    tip.style.top = Math.round(top) + 'px';
+    tip.style.left = Math.round(left) + 'px';
+    tip.classList.add('show');
+  }
+
+  function show(el, delay) {
+    const text = el.dataset.tip;
+    if (!text) return;
+    current = el;
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      tip.textContent = text;
+      place(el);
+    }, delay);
+  }
+
+  function target(e) {
+    const el = e.target.closest && e.target.closest('[title],[data-tip]');
+    if (!el) return null;
+    if (el.hasAttribute('title')) {                          // on neutralise l'infobulle native
+      if (el.title) el.dataset.tip = el.title;
+      el.removeAttribute('title');
+    }
+    return el;
+  }
+
+  document.addEventListener('pointerover', (e) => {
+    if (e.pointerType === 'touch') return;
+    const el = target(e);
+    if (el && el !== current) { hide(); show(el, 350); }
+    else if (!el && current) hide();
+  });
+  document.addEventListener('pointerout', (e) => {
+    if (current && !(e.relatedTarget && current.contains(e.relatedTarget))) hide();
+  });
+  document.addEventListener('focusin', (e) => {
+    if (!e.target.matches || !e.target.matches(':focus-visible')) return;
+    const el = target(e);
+    if (el) { hide(); show(el, 0); }
+  });
+  document.addEventListener('focusout', hide);
+  document.addEventListener('pointerdown', hide);
+  document.addEventListener('keydown', hide);
+  document.addEventListener('scroll', hide, true);
+  window.addEventListener('blur', hide);
+})();

@@ -762,3 +762,22 @@ canvas.px, #previewCanvas, #editCanvas { image-rendering: pixelated; }
 
 /* titre de catégorie actif : même surbrillance que les chapitres, même au survol */
 .help-category.help-link.active:hover { color: #1c1b2e; background: var(--px-yellow); }
+.tool { white-space: nowrap; font-size: 18px; letter-spacing: 0; --bs-btn-font-size: 18px; }
+
+/* ---------- infobulles ---------- */
+
+.arcade-tip {
+  --fw: 3px; --fc: var(--px-yellow);
+  position: fixed; z-index: 3000;
+  max-width: min(320px, 90vw);
+  padding: 6px 12px;
+  background: #000; color: var(--px-cream);
+  font: 18px/1.15 var(--font-body); letter-spacing: .2px;
+  box-shadow: var(--px-frame), 5px 5px 0 0 rgba(0, 0, 0, .55);
+  pointer-events: none;
+  opacity: 0;
+}
+.arcade-tip.show { opacity: 1; animation: tip-in .12s steps(3); }
+@keyframes tip-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .arcade-tip.show { animation: none; } }
+.btn:disabled, .btn.disabled, fieldset:disabled .btn { pointer-events: auto; cursor: not-allowed; }
