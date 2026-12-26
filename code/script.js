@@ -1728,6 +1728,11 @@ window.addEventListener('keydown', (e) => {
       setSpace(true);
       return;
     }
+    if (mod && k === 'z' && !e.shiftKey && !e.altKey) {
+      // Ctrl+Z : revenir à l'image complète (si un cadrage est appliqué)
+      if (!$('btnSrcReset').disabled) { e.preventDefault(); resetSrcCrop(); }
+      return;
+    }
     if (mod || e.altKey) return;
     if (k === 'c') toggleOption('contrast', 'Favoriser le contraste');
     else if (k === 't') toggleOption('lines', 'Détection des traits fins');

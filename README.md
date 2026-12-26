@@ -116,15 +116,15 @@ Autres commandes :
 
 -   **Désélectionner** retire le rectangle sans modifier l'image.
 -   **`Échap`** désélectionne également le rectangle.
--   **Revenir à l'image complète** annule le cadrage appliqué et
-    restaure l'image originale entière.
+-   **Revenir à l'image complète** (ou **`Ctrl + Z`**) annule le cadrage
+    appliqué et restaure l'image originale entière.
 
 Le recadrage est effectué à partir de l'image d'origine : il ne se
 limite pas à découper une version déjà réduite.
 
 **Raccourcis clavier :** - **`Entrée`** : appliquer le recadrage
 lorsqu'une sélection est active. - **`Échap`** : supprimer la sélection
-en cours.
+en cours. - **`Ctrl + Z`** : revenir à l'image complète.
 
 ## 1.4. Naviguer dans l'image originale
 
@@ -573,6 +573,9 @@ et, si nécessaire, le facteur d'agrandissement.
 
   `C`                        Activer / désactiver    Conversion
                              Favoriser le contraste  
+
+  `Ctrl + Z`                 Revenir à l'image       Conversion
+                             complète                
 
   `Entrée`                   Appliquer le recadrage  Conversion et Retouche
                              sélectionné             
