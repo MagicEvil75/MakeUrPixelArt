@@ -494,7 +494,7 @@ Un pixel transparent ne peut pas être prélevé.
 clic gauche** : prélever temporairement une couleur, quel que soit
 l'outil actif.
 
-## 2.7. Recadrer le pixel art --- `C`
+## 2.7. Recadrer le pixel art --- `R`
 
 L'outil **Recadrer** permet de conserver uniquement une partie du pixel
 art.
@@ -521,7 +521,7 @@ Autres commandes :
 Le recadrage modifie les dimensions du pixel art et peut être annulé
 avec la commande Annuler.
 
-**Raccourcis :** - **`C`** : sélectionner l'outil Recadrer. -
+**Raccourcis :** - **`R`** : sélectionner l'outil Recadrer. -
 **`Entrée`** : appliquer le recadrage lorsqu'une sélection est active. -
 **`Échap`** : désélectionner le rectangle.
 
@@ -584,15 +584,14 @@ et, si nécessaire, le facteur d'agrandissement.
   `C`                        Activer / désactiver    Conversion
                              Favoriser le contraste  
 
-  `Entrée`                   Valider le recadrage    Conversion
-                             après sélection 
-
-  `Echap`                    Sortir du mode          Conversion
-                             recadrage sans valider
-                             les changements
-
   `Ctrl + Z`                 Revenir à l'image       Conversion
                              complète                
+
+  `Entrée`                   Appliquer le recadrage  Conversion et Retouche
+                             sélectionné             
+
+  `Échap`                    Désélectionner le       Conversion et Retouche
+                             rectangle               
 
   `P`                        Crayon                  Retouche
 
@@ -606,7 +605,7 @@ et, si nécessaire, le facteur d'agrandissement.
 
   `I`                        Pipette                 Retouche
 
-  `C`                        Recadrer                Retouche
+  `R`                        Recadrer                Retouche
 
   `Alt + clic gauche`        Prélever une couleur    Retouche
                              temporairement          

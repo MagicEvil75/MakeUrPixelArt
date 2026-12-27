@@ -1145,6 +1145,9 @@ function showHelpTarget(targetId) {
 
   if (!page) return;
 
+  // Même page que celle affichée ? Alors on défile depuis la position actuelle.
+  const samePage = page.classList.contains('active');
+
   // Mémoriser le chapitre sélectionné.
   currentHelpTarget = targetId;
 
@@ -1156,20 +1159,22 @@ function showHelpTarget(targetId) {
   // Mettre à jour le sommaire.
   updateHelpNavigation(targetId);
 
-  // Revenir en haut de la page.
-  helpContent.scrollTop = 0;
-
-  // Défiler jusqu'au chapitre demandé.
-  if (target !== page) {
-    requestAnimationFrame(() => {
-      const contentTop = helpContent.getBoundingClientRect().top;
-      const targetTop = target.getBoundingClientRect().top;
-
-      helpContent.scrollTo({
-        top: targetTop - contentTop + helpContent.scrollTop,
-        behavior: 'smooth'
-      });
+  const scrollToTarget = (smooth) => {
+    const contentTop = helpContent.getBoundingClientRect().top;
+    const targetTop = target === page ? contentTop : target.getBoundingClientRect().top;
+    helpContent.scrollTo({
+      top: targetTop - contentTop + helpContent.scrollTop,
+      behavior: smooth ? 'smooth' : 'auto'
     });
+  };
+
+  if (samePage) {
+    // Même section : défilement fluide depuis le chapitre actuel, sans repasser par le haut.
+    scrollToTarget(true);
+  } else {
+    // Autre section : on affiche la page puis on se place directement sur le bon chapitre.
+    helpContent.scrollTop = 0;
+    requestAnimationFrame(() => scrollToTarget(false));
   }
 }
 

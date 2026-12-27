@@ -781,3 +781,16 @@ canvas.px, #previewCanvas, #editCanvas { image-rendering: pixelated; }
 @keyframes tip-in { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .arcade-tip.show { animation: none; } }
 .btn:disabled, .btn.disabled, fieldset:disabled .btn { pointer-events: auto; cursor: not-allowed; }
+
+/* petit « i » d'aide à côté d'un réglage */
+.info {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 18px; height: 18px; margin: 0 4px; vertical-align: middle;
+  border-radius: 50%;
+  background: var(--px-blue); color: #0b0c1e;
+  font: 17px/1 var(--font-body); font-style: normal; font-weight: 400; text-transform: none;
+  box-shadow: 0 0 0 2px #000;
+  cursor: help; user-select: none;
+}
+.info:hover, .info:focus-visible { background: var(--px-yellow); outline: 0; }
+.info:focus-visible { box-shadow: 0 0 0 2px #000, 0 0 0 4px var(--px-blue); }
